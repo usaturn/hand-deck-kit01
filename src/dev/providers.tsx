@@ -136,6 +136,8 @@ export function DevProviders({ children }: { children: ReactNode }) {
             : ` / GM: ${gmId}`}
         {' / 配置: '}
         {devItemId}
+        <br />
+        ドラッグで視点回転 / ホイールでズーム / 右ドラッグで平行移動
       </div>
       {booted ? (
         <XRiftProvider
