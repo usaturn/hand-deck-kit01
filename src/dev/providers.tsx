@@ -137,7 +137,7 @@ export function DevProviders({ children }: { children: ReactNode }) {
         {' / 配置: '}
         {devItemId}
         <br />
-        ドラッグで視点回転 / ホイールでズーム / 右ドラッグで平行移動
+        WASD で移動 / 右ドラッグで視点 / F で飛行（Space 上・Shift 下）
       </div>
       {booted ? (
         <XRiftProvider

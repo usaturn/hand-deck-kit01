@@ -9,10 +9,10 @@
  */
 import { createRoot } from 'react-dom/client'
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
 import { Physics } from '@react-three/rapier'
 import { DevProviders } from './dev/providers'
 import { DevInteractionBridge } from './dev/interaction'
+import { FirstPersonControls } from './dev/FirstPersonControls'
 import { Item } from './Item'
 
 const rootElement = document.getElementById('root')
@@ -38,15 +38,8 @@ createRoot(rootElement).render(
           </mesh>
         </Physics>
         <DevInteractionBridge />
-        {/* 開発用の視点操作。HUD はカメラ固定なので、回転・ズームしても画面に残る。 */}
-        <OrbitControls
-          makeDefault
-          target={[0, 0.85, 0]}
-          minDistance={1.2}
-          maxDistance={11}
-          maxPolarAngle={Math.PI / 2 - 0.02}
-          enableDamping
-        />
+        {/* 開発用の一人称移動。HUD はカメラ固定なので、歩いても画面に残る。 */}
+        <FirstPersonControls />
       </Canvas>
     </div>
   </DevProviders>,
