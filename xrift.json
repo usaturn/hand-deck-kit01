@@ -2,8 +2,8 @@
   "item": {
     "distDir": "./dist",
     "buildCommand": "npm run build",
-    "title": "hand-deck-kit01",
-    "description": "A sample item created with XRift item template",
+    "title": "トランプシステム",
+    "description": "全員の手札・場・履歴を画面に固定表示するトランプ。設置者が GM として山札を組み直せる。",
     "thumbnailPath": "thumbnail.png"
   }
 }
