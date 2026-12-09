@@ -1,7 +1,7 @@
 {
   "name": "@xrift/hand-deck-kit01",
   "version": "0.1.0",
-  "description": "XRift item template for creating 3D items with React Three Fiber",
+  "description": "N◎VA のカードシステム（試作品）。XRift アイテム。",
   "type": "module",
   "main": "./dist/remoteEntry.js",
   "module": "./dist/remoteEntry.js",
