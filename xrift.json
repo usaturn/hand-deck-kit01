@@ -2,8 +2,8 @@
   "item": {
     "distDir": "./dist",
     "buildCommand": "npm run build",
-    "title": "トランプシステム",
-    "description": "全員の手札・場・履歴を画面に固定表示するトランプ。設置者が GM として山札を組み直せる。",
+    "title": "N◎VAカードシステム（試作品）",
+    "description": "N◎VA のカードシステム（試作品）。全員の手札・場・履歴を画面固定で表示し、設置者が山札を組み直せる。",
     "thumbnailPath": "thumbnail.png"
   }
 }
