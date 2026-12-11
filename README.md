@@ -91,7 +91,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 制作・検証・公開の規則は agent-workspace の `.agents/projects/hand-deck-kit01.md` にあり、
 このリポジトリの `AGENTS.md`・`CLAUDE.md` と食い違うときはそちらを優先します。
 
-- 検証入口: `./scripts/verify.sh`（依存の導入・型チェック・`dist/` を消してからのビルド・`xrift check`。
-  警告も失敗にする）
+- 検証入口: `./scripts/verify.sh`（空白の検査・依存の導入・型チェック・`node --test`・`npm test`（vitest）・
+  `dist/` を消してからのビルド・`xrift check`。警告も失敗にする）
+- CI: PR と `main` への push で、GitHub Actions のチェック `verify` が同じ `./scripts/verify.sh` を実行する
 - 開発サーバー: `npm ci` の後に `npm run dev`。表示された `Local:` の URL を開く
 - `.xrift/` は commit しない（テンプレートの `.gitignore` のとおり）

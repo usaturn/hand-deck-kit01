@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同じ PR の実行だけを 1 つのグループにし、古い HEAD の実行を取り消す。
+# main への push と手動実行は実行ごとに別のグループにし、互いに取り消さない・置き換えない。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # 本体（usaturn/agent-workspace）の Dev Container の Node feature（version "24"）に合わせる。
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      # 本体の .devcontainer/install-xrift.bash の固定版と同じ版を入れ、版を照合する。
+      # xrift --version の案内が混ざらないよう、空の一時 HOME で実行する。
+      - name: Install XRift CLI
+        run: |
+          npm install -g @xrift/cli@0.26.0
+          version_home="$(mktemp -d)"
+          version="$(env HOME="$version_home" xrift --version </dev/null)"
+          rm -rf -- "${version_home:?}"
+          if [ "$version" != "0.26.0" ]; then
+            echo "xrift --version is '$version', expected 0.26.0" >&2
+            exit 1
+          fi
+      - run: ./scripts/verify.sh </dev/null
