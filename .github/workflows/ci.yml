@@ -40,7 +40,4 @@ jobs:
             echo "xrift --version is '$version', expected 0.26.0" >&2
             exit 1
           fi
-      # 一時: 失敗の確認用。ランナー上でだけ型エラーのファイルを作る（Git には入れない）
-      - run: |
-          printf '%s\n' "export const ciProbe: number = 'not a number'" > src/ci-probe.ts
       - run: ./scripts/verify.sh </dev/null
